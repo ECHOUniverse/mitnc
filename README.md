@@ -61,6 +61,7 @@ MITNC-1.1 is **platform-agnostic** — use it on any forge, self-hosted site, re
 | **Cargo** | `license-file = "LICENSE"`; omit `license` (crates.io rejects LicenseRef-*). |
 | **OCI / Docker** | `LABEL org.opencontainers.image.licenses="LicenseRef-MITNC-1.1"` |
 | **arXiv** | Pick the perpetual non-exclusive license; never CC BY or CC0 (those license everyone). |
+| **Self-hosted sites / docs** | Serve [`templates/tdmrep.json`](templates/tdmrep.json) at `/.well-known/tdmrep.json` (`tdm-reservation: 1`) plus HTTP header `TDM-Reservation: 1`. |
 
 **README badge:**
 
@@ -84,6 +85,16 @@ Public repositories can be automatically mirrored, so **no black-box prompt prov
 - **Optional exposure canary (one-way signal only):** Under the 2-line `SPDX-License-Identifier` / `Rights-Reserved` header in non-README source files (only in `MITNC-1.1` commits), add a repo-unique prefix (no shared `MITNC` or `CMI-Anchor` keyword) followed by **6 randomly generated, unrelated ordinary English words** (plain words avoid common secret-scanner filters). Never put those words in `README.md`, commit messages, issues, socials, or AI chats, and record only the commit SHA publicly before any target model launches. Probe a **pinned model ID** via a **stateless API call** (`temperature=0` where supported; no tools, browsing, memory, or RAG), sending only the prefix up to `:`, and reproduce the result on an independent account:
   - **Exact 6-word hit:** strong **exposure signal** (direct or via a mirror, assuming no external non-repo quote) — a starting point to investigate, not standalone legal proof of crawl path, timing (§ 2(e)), or infringement.
   - **Miss:** **proves nothing** — low-frequency text rarely memorizes verbatim, and preprocessing can strip comments or headers before training.
+
+## Defense-in-Depth Countermeasures & Provenance Tooling (Optional)
+
+For maintainers who want stronger protection against comment-stripping preprocessors, synthetic rewriting/RLVR laundering, and logprob-free black-box APIs beyond zero-tooling comment canaries:
+
+- **Architecture guide ([`docs/COUNTERMEASURES.md`](docs/COUNTERMEASURES.md)):** Four-layer defense-in-depth stack covering Legal-Technical Coupling (W3C TDMRep + EU AI Act Art. 53(1)(c), input-side AST-entangled CMI under 17 U.S.C. § 1202(b)(1), and contractual anti-laundering bounds), Edge Active Defense & Open RLVR Trajectory Commons, Local Sovereign Context & Stateless-ALU Runtime, and Deterministic Boundary Safety + `zkTLS` auditability.
+- **Radioactive AST watermarking & input-side CMI ([`tools/mitnc_radioactive.py`](tools/mitnc_radioactive.py)):** Zero-dependency, comment-preserving, strictly idempotent (`W(W(D, K), K) = W(D, K)`) Python formatter embedding three orthogonal HMAC-keyed channels (symmetric AST predicate ordering, pure-local lexical synonyms, deterministic test-fixture seeds) plus runtime `__cmi_provenance__`.
+- **Logprob-free exact Binomial black-box auditor ([`tools/mitnc_audit.py`](tools/mitnc_audit.py)):** Verifies pre-committed `__cmi_provenance__` hashes and runs prior-bias-invariant exact Binomial hypothesis tests across single repos or multi-repo coalitions.
+- **CI & TDMRep templates:** Drop-in W3C [`templates/tdmrep.json`](templates/tdmrep.json) and GitHub Actions workflow [`templates/github-actions/mitnc-provenance.yml`](templates/github-actions/mitnc-provenance.yml) with Sigstore Cosign / Rekor prior-commitment notarization.
+- **`MITNC-1.2` legal tightening proposal ([`proposals/MITNC-1.2-anti-capture-draft.md`](proposals/MITNC-1.2-anti-capture-draft.md)):** Non-breaking draft clauses targeting 5-dimensional extraction/laundering channels (including RLVR execution-oracle harvesting and cross-language rewriting), input-side AST CMI, and consumer default-training / asymmetric lockout capture.
 
 ## Important Notes
 
