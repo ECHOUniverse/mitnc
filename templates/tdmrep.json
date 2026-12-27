@@ -1,7 +1,6 @@
 [
   {
     "location": "/",
-    "tdm-reservation": 1,
-    "tdm-policy": "https://github.com/the-shop/mitnc/blob/v1.1/LICENSE"
+    "tdm-reservation": 1
   }
 ]

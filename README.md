@@ -86,15 +86,14 @@ Public repositories can be automatically mirrored, so **no black-box prompt prov
   - **Exact 6-word hit:** strong **exposure signal** (direct or via a mirror, assuming no external non-repo quote) — a starting point to investigate, not standalone legal proof of crawl path, timing (§ 2(e)), or infringement.
   - **Miss:** **proves nothing** — low-frequency text rarely memorizes verbatim, and preprocessing can strip comments or headers before training.
 
-## Defense-in-Depth Countermeasures & Provenance Tooling (Optional)
+## Practical Deployment Notes (Optional)
 
-For maintainers who want stronger protection against comment-stripping preprocessors, synthetic rewriting/RLVR laundering, and logprob-free black-box APIs beyond zero-tooling comment canaries:
+For maintainers deploying `MITNC-1.1` across self-hosted docs, registries, or gated releases, see [`docs/COUNTERMEASURES.md`](docs/COUNTERMEASURES.md) for concise, zero-dependency guidance covering:
 
-- **Architecture guide ([`docs/COUNTERMEASURES.md`](docs/COUNTERMEASURES.md)):** Four-layer defense-in-depth stack covering Legal-Technical Coupling (W3C TDMRep + EU AI Act Art. 53(1)(c), input-side AST-entangled CMI under 17 U.S.C. § 1202(b)(1), and contractual anti-laundering bounds), Edge Active Defense & Open RLVR Trajectory Commons, Local Sovereign Context & Stateless-ALU Runtime, and Deterministic Boundary Safety + `zkTLS` auditability.
-- **Radioactive AST watermarking & input-side CMI ([`tools/mitnc_radioactive.py`](tools/mitnc_radioactive.py)):** Zero-dependency, comment-preserving, strictly idempotent (`W(W(D, K), K) = W(D, K)`) Python formatter embedding three orthogonal HMAC-keyed channels (symmetric AST predicate ordering, pure-local lexical synonyms, deterministic test-fixture seeds) plus runtime `__cmi_provenance__`.
-- **Logprob-free exact Binomial black-box auditor ([`tools/mitnc_audit.py`](tools/mitnc_audit.py)):** Verifies pre-committed `__cmi_provenance__` hashes and runs prior-bias-invariant exact Binomial hypothesis tests across single repos or multi-repo coalitions.
-- **CI & TDMRep templates:** Drop-in W3C [`templates/tdmrep.json`](templates/tdmrep.json) and GitHub Actions workflow [`templates/github-actions/mitnc-provenance.yml`](templates/github-actions/mitnc-provenance.yml) with Sigstore Cosign / Rekor prior-commitment notarization.
-- **`MITNC-1.2` legal tightening proposal ([`proposals/MITNC-1.2-anti-capture-draft.md`](proposals/MITNC-1.2-anti-capture-draft.md)):** Non-breaking draft clauses targeting 5-dimensional extraction/laundering channels (including RLVR execution-oracle harvesting and cross-language rewriting), input-side AST CMI, and consumer default-training / asymmetric lockout capture.
+- Preserving upstream third-party SPDX/license notices without accidental overwrites;
+- Deploying and verifying [`templates/tdmrep.json`](templates/tdmrep.json) (`/.well-known/tdmrep.json`) and HTTP `TDM-Reservation: 1` headers;
+- Accounting for independent hosting-platform Terms of Service grants (e.g., GitHub ToS § D.4) and separating public source releases from local development trajectories or gated datasets;
+- Signing actual release artifacts (`in-toto` / `SLSA` / Sigstore) while respecting the evidentiary limits of black-box exposure signals.
 
 ## Important Notes
 
