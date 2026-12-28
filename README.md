@@ -61,7 +61,6 @@ MITNC-1.1 is **platform-agnostic** — use it on any forge, self-hosted site, re
 | **Cargo** | `license-file = "LICENSE"`; omit `license` (crates.io rejects LicenseRef-*). |
 | **OCI / Docker** | `LABEL org.opencontainers.image.licenses="LicenseRef-MITNC-1.1"` |
 | **arXiv** | Pick the perpetual non-exclusive license; never CC BY or CC0 (those license everyone). |
-| **Self-hosted sites / docs** | Serve [`templates/tdmrep.json`](templates/tdmrep.json) at `/.well-known/tdmrep.json` (`tdm-reservation: 1`) plus HTTP header `TDM-Reservation: 1`. |
 
 **README badge:**
 
@@ -85,15 +84,6 @@ Public repositories can be automatically mirrored, so **no black-box prompt prov
 - **Optional exposure canary (one-way signal only):** Under the 2-line `SPDX-License-Identifier` / `Rights-Reserved` header in non-README source files (only in `MITNC-1.1` commits), add a repo-unique prefix (no shared `MITNC` or `CMI-Anchor` keyword) followed by **6 randomly generated, unrelated ordinary English words** (plain words avoid common secret-scanner filters). Never put those words in `README.md`, commit messages, issues, socials, or AI chats, and record only the commit SHA publicly before any target model launches. Probe a **pinned model ID** via a **stateless API call** (`temperature=0` where supported; no tools, browsing, memory, or RAG), sending only the prefix up to `:`, and reproduce the result on an independent account:
   - **Exact 6-word hit:** strong **exposure signal** (direct or via a mirror, assuming no external non-repo quote) — a starting point to investigate, not standalone legal proof of crawl path, timing (§ 2(e)), or infringement.
   - **Miss:** **proves nothing** — low-frequency text rarely memorizes verbatim, and preprocessing can strip comments or headers before training.
-
-## Practical Deployment Notes (Optional)
-
-For maintainers deploying `MITNC-1.1` across self-hosted docs, registries, or gated releases, see [`docs/COUNTERMEASURES.md`](docs/COUNTERMEASURES.md) for concise, zero-dependency guidance covering:
-
-- Preserving upstream third-party SPDX/license notices without accidental overwrites;
-- Deploying and verifying [`templates/tdmrep.json`](templates/tdmrep.json) (`/.well-known/tdmrep.json`) and HTTP `TDM-Reservation: 1` headers;
-- Accounting for independent hosting-platform Terms of Service grants (e.g., GitHub ToS § D.4) and separating public source releases from local development trajectories or gated datasets;
-- Signing actual release artifacts (`in-toto` / `SLSA` / Sigstore) while respecting the evidentiary limits of black-box exposure signals.
 
 ## Important Notes
 
